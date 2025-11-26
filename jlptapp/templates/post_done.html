@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Post Successful{% endblock %}
+
+{% block content %}
+
+<style>
+/* ===== Success Page Container ===== */
+.success-container {
+    max-width: 600px;
+    margin: 60px auto;
+    text-align: center;
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ===== Text ===== */
+.success-container h1 {
+    font-size: 2.2rem;
+    color: #2d7a32;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.success-container p {
+    font-size: 1.1rem;
+    color: #555;
+    margin: 15px 0;
+}
+
+/* ===== Buttons (Links as Buttons) ===== */
+.success-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    margin: 10px;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.btn-new-post {
+    background: #0d6efd;
+    color: white;
+}
+
+.btn-new-post:hover {
+    background: #0b5cd6;
+}
+
+.btn-home {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-home:hover {
+    background: #5a6268;
+}
+</style>
+
+
+<div class="success-container">
+    <h1>Thank You!</h1>
+    <p>Your message has been successfully posted.</p>
+
+    <p>
+        <a href="{% url 'jlptapp:post_new' %}" class="success-btn btn-new-post">
+            Post another message
+        </a>
+
+        <a href="{% url 'jlptapp:index' %}" class="success-btn btn-home">
+            Back to Home
+        </a>
+    </p>
+</div>
+
+{% endblock %}

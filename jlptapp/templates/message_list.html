@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}All Messages{% endblock %}
+
+{% block content %}
+<style>
+    /* All Messages Page Styling */
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    ul li {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        max-width: 400px;
+        width: 100%;
+        transition: transform 0.2s;
+    }
+
+    ul li:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    ul li strong {
+        font-size: 1.1rem;
+        color: #4a6cf7;
+    }
+
+    ul li em {
+        font-size: 0.85rem;
+        color: #777;
+    }
+
+    ul li p, ul li div {
+        margin-top: 10px;
+        color: #555;
+    }
+
+    a {
+        color: #4a6cf7;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .no-posts {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .back-home {
+        display: block;
+        text-align: center;
+        margin-top: 40px;
+        font-weight: 600;
+    }
+</style>
+
+<h1>All JLPT Posts</h1>
+
+{% if messages %}
+    <ul>
+        {% for msg in messages %}
+            <li>
+                <strong>{{ msg.category }} - {{ msg.title }}</strong>
+                <p>{{ msg.message }}</p>
+                <em>Posted at: {{ msg.created_at }}</em>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="no-posts">No posts yet. <a href="{% url 'jlptapp:post_new' %}">Be the first to post!</a></p>
+{% endif %}
+
+<p class="back-home"><a href="{% url 'jlptapp:index' %}">Back to Home</a></p>
+{% endblock %}

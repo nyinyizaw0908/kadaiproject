@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category }} Posts{% endblock %}
+
+{% block content %}
+<h1>Posts in Category: {{ category }}</h1>
+
+{% if messages %}
+    <ul>
+        {% for msg in messages %}
+            <li>
+                <strong>{{ msg.title }}</strong><br>
+                {{ msg.message }}<br>
+                <em>Posted at: {{ msg.created_at }}</em>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No posts yet in this category.</p>
+{% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Home - JLPT Old Questions{% endblock %}
+
+{% block content %}
+
+<style>
+/* ===== General Layout ===== */
+.container-box {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ===== Hero Section ===== */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f0f4f8;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.hero .btn {
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    margin-right: 15px;
+}
+
+.btn-login {
+    background: #007BFF;
+}
+
+.btn-login:hover {
+    background: #006ad8;
+}
+
+.btn-signup {
+    background: #28A745;
+}
+
+.btn-signup:hover {
+    background: #218838;
+}
+
+/* ===== JLPT Level Buttons ===== */
+.levels h2 {
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 25px;
+}
+
+.level-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.level-btn {
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    font-size: 1rem;
+}
+
+/* Color-coded JLPT buttons */
+.level-N5 { background: #FFC107; color: black; }
+.level-N4 { background: #FD7E14; color: white; }
+.level-N3 { background: #20C997; color: white; }
+.level-N2 { background: #0D6EFD; color: white; }
+.level-N1 { background: #6F42C1; color: white; }
+
+/* ===== About Section ===== */
+.about-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.about-container p {
+    line-height: 1.75;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+/* ===== Message Board Section ===== */
+.message-section {
+    margin-top: 50px;
+    padding: 40px;
+    background: #f9fcff;
+    border-radius: 10px;
+    border: 1px solid #e1e8ff;
+}
+
+.message-section h1 {
+    color: #2a4d7c;
+}
+
+.btn-primary {
+    background-color: #4a6cf7;
+    border-color: #4a6cf7;
+    color: white !important;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white !important;
+}
+</style>
+
+
+<!-- ===== Hero Section ===== -->
+<div class="hero">
+    <h1>Welcome to JLPT Old Questions</h1>
+    <p>Practice past JLPT questions and boost your exam skills!</p>
+
+    <div>
+        <a href="{% url 'customer:login' %}" class="btn btn-login">Login</a>
+        <a href="{% url 'customer:signup' %}" class="btn btn-signup">Sign Up</a>
+    </div>
+</div>
+
+
+<!-- ===== JLPT Level Section ===== -->
+<div class="levels">
+    <h2>Choose Your Level</h2>
+
+    <div class="level-buttons">
+        <a href="{% url 'jlptapp:category_messages' 'N5' %}" class="level-btn level-N5">N5 — Beginner Level</a>
+        <a href="{% url 'jlptapp:category_messages' 'N4' %}" class="level-btn level-N4">N4 — Elementary Level</a>
+        <a href="{% url 'jlptapp:category_messages' 'N3' %}" class="level-btn level-N3">N3 — Intermediate Level</a>
+        <a href="{% url 'jlptapp:category_messages' 'N2' %}" class="level-btn level-N2">N2 — Upper Intermediate</a>
+        <a href="{% url 'jlptapp:category_messages' 'N1' %}" class="level-btn level-N1">N1 — Advanced Level</a>
+    </div>
+</div>
+
+
+<!-- ===== About + Message Board Section ===== -->
+<div class="container-box about-container">
+    <h1>概要 (About)</h1>
+    <p>
+        このサイトは日本語能力試験 (JLPT) の過去問を学習者に提供するために作成されました。
+        学習者が効率的に準備できるよう、便利で分かりやすい教材を目指しています。
+    </p>
+
+    <section class="message-section text-center container">
+        <h1 class="fw-light">Message Board</h1>
+        <p class="lead">
+            Read messages from others and share your thoughts.  
+            We look forward to seeing your messages!
+        </p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'jlptapp:post_new' %}" class="btn btn-primary my-2">Post a Message</a>
+            <a href="{% url 'customer:logout' %}" class="btn btn-secondary my-2">Logout</a>
+        {% else %}
+            <a href="{% url 'customer:signup' %}" class="btn btn-primary my-2">Sign Up Now</a>
+            <a href="{% url 'customer:login' %}" class="btn btn-secondary my-2">Log In</a>
+        {% endif %}
+    </section>
+</div>
+
+
+<!-- ===== Footer ===== -->
+<div style="text-align:center; margin-top:60px; color:#777; font-size:0.9em;">
+    &copy; 2025 JLPT Old Questions. All rights reserved.
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "index.html" %}
+
+{% block content %}
+
+<style>
+/* ===== Page Title ===== */
+.jlpt-title {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+/* ===== Description Text ===== */
+.jlpt-desc {
+    text-align: center;
+    color: #555;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+/* ===== JLPT Level List ===== */
+.jlpt-list {
+    list-style: none;
+    padding: 0;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.jlpt-list li {
+    margin: 12px 0;
+}
+
+.jlpt-btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.25s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Color-coded level buttons */
+.jlpt-N1  { background: #6F42C1; color: white; }
+.jlpt-N2  { background: #0D6EFD; color: white; }
+.jlpt-N3  { background: #20C997; color: white; }
+.jlpt-N4  { background: #FD7E14; color: white; }
+.jlpt-N5  { background: #FFC107; color: black; }
+
+/* Hover effects */
+.jlpt-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+</style>
+
+
+<h1 class="jlpt-title">過去問 (JLPT Past Questions)</h1>
+<p class="jlpt-desc">ここでは日本語能力試験の過去問を確認できます。</p>
+
+<ul class="jlpt-list">
+
+    <li>
+        <a href="{% url 'jlptapp:category_messages' 'N1' %}"
+           class="jlpt-btn jlpt-N1">N1 — Advanced</a>
+    </li>
+
+    <li>
+        <a href="{% url 'jlptapp:category_messages' 'N2' %}"
+           class="jlpt-btn jlpt-N2">N2 — Upper Intermediate</a>
+    </li>
+
+    <li>
+        <a href="{% url 'jlptapp:category_messages' 'N3' %}"
+           class="jlpt-btn jlpt-N3">N3 — Intermediate</a>
+    </li>
+
+    <li>
+        <a href="{% url 'jlptapp:category_messages' 'N4' %}"
+           class="jlpt-btn jlpt-N4">N4 — Elementary</a>
+    </li>
+
+    <li>
+        <a href="{% url 'jlptapp:category_messages' 'N5' %}"
+           class="jlpt-btn jlpt-N5">N5 — Beginner</a>
+    </li>
+
+</ul>
+
+{% endblock %}
